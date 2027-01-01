@@ -11,3 +11,17 @@ Feature I want to own:
 ## Member 3
 Role:
 Feature I want to own:
+
+Team: Deskora Squad Alpha
+
+## Ibrahim Alquraan
+Role: Presenter & Backlog Lead
+Feature I want to own: Customer ticket submission form and email confirmation
+
+## Member 2
+Role:
+Feature I want to own:
+
+## Member 3
+Role:
+Feature I want to own:
