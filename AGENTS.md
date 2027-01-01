@@ -12,3 +12,12 @@ Deskora is a multi-channel customer support system bought by small and mid-sized
 - Backlog and Sprint 1 planning live on the Deskora Trello board (Week 1 Tasks 1 & 2).
 - This repository currently contains `README.md` (team charter/roles) and `AGENTS.md` on `main`.
 - App screens, email, WhatsApp, and help form code are planned and not yet committed.
+
+## 4. Tech & Structure
+- Repo root (`ebo013/deskora-team-repo`): `README.md`, `AGENTS.md`.
+- Do not invent or reference uncreated source directories or fake data files until those files are committed.
+
+## 5. How to Run & Test It
+- No runnable web or backend app exists in this repository yet.
+- Validate repository state locally with `git status` and `git diff main`.
+- Once app files are added, document the exact start and test commands here.
