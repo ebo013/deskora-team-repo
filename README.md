@@ -9,6 +9,7 @@ Role:
 Feature I want to own:
 
 ## Member 3
+<<<<<<< HEAD
 Role:
 Feature I want to own:
 
@@ -25,3 +26,7 @@ Role: Support Flow Dev, Feature I want to own: Open ticket queue & reply thread
 ## Member 3
 Role:
 Feature I want to own:
+=======
+Role:Role: Admin & QA Lea
+Feature I want to own:Ticket status management & agent access
+>>>>>>> member-3
