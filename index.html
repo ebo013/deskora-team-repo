@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Deskora — AI Support Inbox</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 12px; }
+    textarea, select, button { font-size: 14px; padding: 8px; margin-top: 6px; }
+    textarea { width: 100%; height: 90px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; background: #eee; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Deskora Support Inbox</h2>
+  <label>Sample Ticket:</label><br />
+  <select id="samples" onchange="document.getElementById('ticket').value=this.value">
+    <option value="My order never arrived and nobody answers! Refund me NOW!">Angry ticket</option>
+    <option value="Hi team, could you please share my invoice for last month? Thanks!">Calm ticket</option>
+    <option value="We tried logging in across 3 browsers since Monday morning, cleared cookies, reset the password twice, and the dashboard still hangs on a blank screen after MFA verification.">Long technical ticket</option>
+    <option value="مرحبا، لم يصلني الطلب حتى الآن وأحتاج مساعدة عاجلة.">Arabic ticket</option>
+  </select>
+  <textarea id="ticket">My order never arrived and nobody answers! Refund me NOW!</textarea>
+  <div>
+    <button onclick="runAI('/api/sentiment', 'sentimentOut')">Check Sentiment</button>
+    <button onclick="runAI('/api/triage', 'triageOut')">Smart Triage</button>
+    <button onclick="runAI('/api/draft', 'draftOut')">Draft Reply</button>
+  </div>
+  <p>
+    <span class="badge" id="sentimentOut">Sentiment: —</span>
+    <span class="badge" id="triageOut">Urgency: —</span>
+  </p>
+  <label>Agent Reply (Human edits & sends):</label>
+  <textarea id="draftOut" placeholder="Draft reply appears here..."></textarea>
+  <button onclick="alert('Reply sent by human agent!')">Send Reply</button>
+
+  <script>
+    async function runAI(endpoint, targetId) {
+      const ticket = document.getElementById('ticket').value;
+      const el = document.getElementById(targetId);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticket })
+        });
+        const data = await res.json();
+        if (endpoint === '/api/sentiment') el.textContent = `Sentiment: ${data.sentiment || 'error'} (${data.reason || data.note || ''})`;
+        if (endpoint === '/api/triage') el.textContent = `Urgency: ${data.urgency || 'error'} (${data.reason || data.note || ''})`;
+        if (endpoint === '/api/draft') el.value = data.draft || data.note || 'Could not generate draft.';
+      } catch (err) {
+        if (el.tagName === 'TEXTAREA') el.value = 'AI request failed. Please try again.';
+        else el.textContent = 'AI request failed.';
+      }
+    }
+  </script>
+</body>
+</html>
