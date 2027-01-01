@@ -20,7 +20,7 @@ Feature I want to own: Customer ticket submission form and email confirmation
 
 ## Member 2
 Role:
-Feature I want to own:
+Role: Support Flow Dev, Feature I want to own: Open ticket queue & reply thread
 
 ## Member 3
 Role:
