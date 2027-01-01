@@ -44,6 +44,9 @@ class DeskoraHandler(SimpleHTTPRequestHandler):
 
         if self.path == "/api/sentiment":
 elif self.path == "/api/triage":
+elif self.path == "/api/draft":
+            prompt = f'Return JSON {{"draft":"polite editable support reply"}} for ticket: {ticket}'
+            res = call_ai(prompt, {"draft": "Thank you for contacting Deskora support. We are reviewing your request and will update you shortly."})
             prompt = f'Return JSON {{"urgency":"low|medium|high|urgent","reason":"short"}} for ticket: {ticket}'
             res = call_ai(prompt, {"urgency": "high" if "now" in ticket.lower() or "عاجل" in ticket else "normal", "reason": "Keyword fallback"})
             prompt = f'Return JSON {{"sentiment":"angry|neutral|happy","reason":"short"}} for ticket: {ticket}'
