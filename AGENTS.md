@@ -21,3 +21,16 @@ Deskora is a multi-channel customer support system bought by small and mid-sized
 - No runnable web or backend app exists in this repository yet.
 - Validate repository state locally with `git status` and `git diff main`.
 - Once app files are added, document the exact start and test commands here.
+
+
+## 6. Team Workflow
+- Team: Deskora Squad Alpha (`Ibrahim Alquraan`, `Member 2`, `Member 3`).
+- Branches: `ibrahim`, `member-2`, `member-3`; merge into `main` one branch at a time.
+- Commits: use short, clear messages with per-member `--author` attribution.
+
+## 7. Rules for the Agent
+- Plan changes and list affected files before editing.
+- Never commit directly to `main`.
+- Never add passwords, API keys, tokens, or personal data.
+- Keep every rule to one short, verifiable instruction.
+- Update `AGENTS.md` whenever real folders, scripts, or workflows change.
